@@ -1,244 +1,107 @@
-📊 Shanture Backend (Auth + Analytics API)
-A Node.js, Express, and MongoDB backend for handling user authentication and analytics data, with JWT middleware for secured routes.
-🚀 Features
+# 📊 Shanture Frontend (Analytics Dashboard)
 
-User Authentication (Register/Login with JWT)
-Protected Analytics Endpoints
-JWT Middleware
-MongoDB + Mongoose ODM
-CORS Enabled for Frontend Integration
-Environment-based Configuration
+A responsive **React-based analytics dashboard** for visualizing business data. It features a modern, clean UI with a **dark theme**, date range selection, and dynamic data visualization using **ECharts**. The application communicates with the `Shanture-backend` API to fetch and display real-time analytics.
 
-📂 Project Structure
-Shanture-backend/
-│── middlewares/        # JWT middleware
-│── routes/             # Auth & Analytics routes
-│── models/             # Mongoose schemas
-│── server.js           # Main entry file
-│── .env                # Environment variables
-│── package.json
-│── README.md
-│── .gitignore
+## 🚀 Features
 
-⚙️ Installation
-Clone the repository:
-git clone https://github.com/Vinaykumar5890/Shanture-backend.git
-cd Shanture-backend
+  * **Dark Theme:** A professional dark mode with a cohesive color scheme.
+  * **Responsive UI:** Optimized for desktop and mobile devices.
+  * **Date Range Selection:** Easily filter data using the integrated date picker.
+  * **Dynamic Charts:** Visualizes key metrics like revenue and sales trends.
+  * **ECharts Integration:** Utilizes Apache ECharts for powerful and customizable data visualization.
+  * **Secure API Communication:** Fetches data from protected backend endpoints using **JWT authentication**.
+  * **Modular Components:** Organized folder structure for maintainability.
 
-Install dependencies:
-npm install
+## 📂 Project Structure
 
-📌 Environment Variables
-Create a .env file in the root folder:
-PORT=3000
-MONGO_URI=mongodb://localhost:27017/shanture
-JWT_SECRET=your_secret_key
+```
+shanture-frontend/
+├── src/
+│   ├── components/       # Reusable components (e.g., AnalyticsDashboard, ThemeContext)
+│   ├── theme/            # Theme configuration (light and dark palettes)
+│   ├── services/         # API service (e.g., a file for Axios setup)
+│   ├── pages/            # Application pages (e.g., DashboardPage)
+│   ├── App.js            # Main application component
+│   └── index.js          # Entry file
+├── public/
+├── package.json
+└── README.md
+```
 
-▶️ Running the Project
-Start development server with Nodemon:
-npm run dev
+-----
 
-Start production server:
+## ⚙️ Installation
+
+To set up the frontend project locally:
+
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/your-username/shanture-frontend.git
+    cd shanture-frontend
+    ```
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
+    This will install key packages like `@mui/material`, `react-datepicker`, and `echarts-for-react`.
+
+-----
+
+## ▶️ Running the Project
+
+To start the development server:
+
+```bash
 npm start
+```
 
-📡 API Endpoints
-🔑 Auth (Public)
+The application will be available at `http://localhost:3000`. Ensure your **backend server is running** and accessible to provide data.
 
-POST /api/auth/register → Register new user
+## 🎨 Styling & Theming
 
-Body: { "name": "string", "email": "string", "password": "string" }
-Response (200): { "message": "User registered successfully" }
-Error (400): { "error": "All fields are required" | "Email already in use" | "Password must be at least 6 characters" }
+The application is styled using **Material-UI (MUI)**. The dark theme is implemented via a **React Context** to allow for easy toggling across the entire application.
 
+### Theme Implementation Details:
 
-POST /api/auth/login → Login & receive JWT
+  - A **`ThemeContext`** manages the theme state (`light` or `dark`).
+  - The **`ThemeProvider`** from MUI wraps the entire application, making the theme accessible to all components.
+  - **`useTheme()`** and **`useContext()`** hooks are used to retrieve the current theme and the theme toggle function.
 
-Body: { "email": "string", "password": "string" }
-Response (200): { "token": "jwt_token_here" }
-Error (400): { "error": "Invalid credentials" }
+## 📊 Perfecting the Charts
 
+The application uses `echarts-for-react` to render charts. To ensure the charts look perfect in both themes:
 
+  - The chart's `backgroundColor` is set to **`transparent`**.
+  - **MUI's theme palette** is directly used to style the chart elements (e.g., axis labels, lines, and data series colors). This creates a seamless and integrated look that automatically adapts to the selected theme.
 
-📊 Analytics (Protected by JWT middleware)
+-----
 
-GET /api/analytics/revenue?startDate=ISODate&endDate=ISODate → Fetch total revenue by date range
+## 🔧 Dependencies
 
-Headers: Authorization: Bearer <jwt_token>
-Query Params: startDate (ISO string), endDate (ISO string)
-Response (200): { "totalRevenue": number }
-Error (400): { "error": "Valid startDate and endDate required" }
+| Package                | Version  | Purpose                                   |
+| ---------------------- | -------- | ----------------------------------------- |
+| `react`                | ^18.2.0  | The core React library.                   |
+| `@mui/material`        | ^5.15.11 | Modern UI components and styling.         |
+| `@emotion/react`       | ^11.11.4 | CSS-in-JS library for MUI.                |
+| `react-datepicker`     | ^6.0.0   | Calendar and date range picker.           |
+| `echarts`              | ^5.4.3   | Powerful charting library.                |
+| `echarts-for-react`    | ^3.0.2   | React wrapper for ECharts.                |
+| `axios`                | ^1.6.8   | Promise-based HTTP client for API calls.  |
 
+## 🤝 Contributing
 
-GET /api/analytics/top-products?startDate=ISODate&endDate=ISODate → Fetch top 5 products by quantity sold
+Contributions are welcome\! If you have suggestions or find a bug, please open an issue or submit a pull request.
 
-Headers: Authorization: Bearer <jwt_token>
-Response (200): [{ "productId": "id", "name": "string", "category": "string", "totalSales": number }]
+1.  Fork the repository.
+2.  Create your feature branch: `git checkout -b feature/my-new-feature`
+3.  Commit your changes: `git commit -am 'Add new feature'`
+4.  Push to the branch: `git push origin feature/my-new-feature`
+5.  Open a Pull Request.
 
+## 📜 License
 
-GET /api/analytics/top-customers?startDate=ISODate&endDate=ISODate → Fetch top 5 customers by revenue spent
+This project is licensed under the MIT License.
 
-Headers: Authorization: Bearer <jwt_token>
-Response (200): [{ "customerId": "id", "name": "string", "region": "string", "type": "string", "totalSpent": number }]
+## 👨‍💻 Author
 
-
-GET /api/analytics/region-sales?startDate=ISODate&endDate=ISODate → Fetch sales statistics by region
-
-Headers: Authorization: Bearer <jwt_token>
-Response (200): [{ "region": "string", "totalRevenue": number, "totalOrders": number }]
-
-
-GET /api/analytics/average-order-value?startDate=ISODate&endDate=ISODate → Fetch average order value
-
-Headers: Authorization: Bearer <jwt_token>
-Response (200): { "avgOrderValue": number }
-
-
-
-🧪 Testing with Postman
-1. Register a User
-
-Method: POST
-URL: https://shanture-backend-4s8t.onrender.com/api/auth/register
-Body (JSON):{
-  "name": "John Doe",
-  "email": "john@example.com",
-  "password": "password123"
-}
-
-
-
-2. Login and Get JWT Token
-
-Method: POST
-URL: https://shanture-backend-4s8t.onrender.com/api/auth/login
-Body (JSON):{
-  "email": "john@example.com",
-  "password": "password123"
-}
-
-
-Response: Copy the token from the response.
-
-3. Access Protected Analytics Endpoint
-
-Method: GET
-URL: https://shanture-backend-4s8t.onrender.com/api/analytics/revenue?startDate=2024-01-01T00:00:00Z&endDate=2024-12-31T23:59:59Z
-Headers:
-Authorization: Bearer <paste_your_token_here>
-
-
-Expected Response:{
-  "totalRevenue": 15000
-}
-
-
-
-🗄️ Database Schema
-Models
-
-Usered: { name: String, email: String (unique), password: String, createdAt: Date }
-Customered: { name: String, region: String, type: String (enum: ["Individual", "Business"]) }
-Producted: { name: String, category: String, price: Number }
-Saled: { productId: ObjectId (ref: Producted), customerId: ObjectId (ref: Customered), quantity: Number, totalRevenue: Number, reportDate: Date }
-
-🔧 Dependencies
-
-
-
-Package
-Version
-Purpose
-
-
-
-express
-^4.18.2
-Web framework
-
-
-mongoose
-^8.0.0
-MongoDB ODM
-
-
-cors
-^2.8.5
-Cross-origin support
-
-
-dotenv
-^16.3.1
-Environment variables
-
-
-jsonwebtoken
-^9.0.2
-JWT authentication
-
-
-bcrypt
-^5.1.1
-Password hashing
-
-
-🚀 Deployment
-Render.com
-
-Fork/Clone this repository.
-Connect to Render.com.
-Create a new Web Service and link your GitHub repo.
-Set environment variables in Render dashboard:
-MONGO_URI: Your MongoDB Atlas connection string
-JWT_SECRET: A strong secret key
-PORT: 10000 (Render default)
-
-
-Deploy! The app will be live at https://<your-app-name>.onrender.com.
-
-Live Demo: https://shanture-backend-4s8t.onrender.com
-MongoDB Setup
-
-Create a free cluster on MongoDB Atlas.
-Add your IP to allowlist: 0.0.0.0/0 (for testing).
-Get the connection string and update MONGO_URI in .env.
-
-🛠️ Seeding Database
-Run this script to populate sample data (create seed.js in root):
-// seed.js
-const mongoose = require('mongoose');
-// Import your models
-const Saled = require('./models/Saled');
-const Producted = require('./models/Producted');
-const Customered = require('./models/Customered');
-
-mongoose.connect(process.env.MONGO_URI);
-
-// Sample data seeding logic here
-// ...
-
-console.log('Database seeded!');
-
-Run: node seed.js
-🔍 Troubleshooting
-
-Cannot GET /: Normal – root route not defined. Use /api/auth/* or /api/analytics/*.
-401 Unauthorized: Invalid/missing JWT token. Login first.
-400 Bad Request: Invalid date range or missing fields.
-500 Internal Server Error: Check MongoDB connection or server logs.
-CORS Issues: Ensure frontend origin is allowed in CORS config.
-
-🤝 Contributing
-Contributions are welcome! Please open an issue before making major changes. Fork the repo, create a feature branch, and submit a PR.
-📜 License
-MIT License
-👨‍💻 Author
-
-Vinay Kumar - GitHub
-
-📞 Contact
-
-Repository: https://github.com/Vinaykumar5890/Shanture-backend
-Issues: https://github.com/Vinaykumar5890/Shanture-backend/issues
-
-
-⭐ Star this repo if it helps you!
+  * **Vinay Kumar** - [GitHub Profile](https://www.google.com/search?q=https://github.com/Vinaykumar5890)
